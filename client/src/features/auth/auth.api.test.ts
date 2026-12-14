@@ -103,7 +103,7 @@ describe("getUser", () => {
 	it("calls the user API and returns the fetched user", async () => {
 		const result = await getUser();
 
-		expect(mockApi).toHaveBeenCalledWith("/users/", "GET");
+		expect(mockApi).toHaveBeenCalledWith("/users", "GET");
 		expect(result).toEqual(user);
 	});
 });

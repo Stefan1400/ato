@@ -22,7 +22,7 @@ export function convertGuestAccount(data: RegisterRequest): Promise<AuthResponse
 };
 
 export async function getUser(): Promise<User> {
-   const response = await api<{ fetchedUser: User }>("/users/", "GET");
+   const response = await api<{ fetchedUser: User }>("/users", "GET");
    
    return response.fetchedUser;
 };
