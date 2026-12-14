@@ -35,7 +35,7 @@ describe('addSession', () => {
    it("calls the sessions API and returns the added session", async () => {
       const result = await addSession(session);
 
-      expect(mockApi).toHaveBeenCalledWith("/sessions/", "POST", session);
+      expect(mockApi).toHaveBeenCalledWith("/sessions", "POST", session);
       expect(result).toEqual({ addedSession });
    });
 });
