@@ -80,14 +80,19 @@ function MenuDropdown({ toggleMenu, menuOpen, toggleDeleteAccountPopup }: MenuDr
                   </Link>
                 </div>
               ) : isGuest ? (
-                <div onClick={toggleMenu} className="grid gap-3">
-                  <Link className="inline-flex items-center justify-center rounded-2xl bg-white px-4 py-3 text-sm font-semibold text-black transition hover:bg-[#f3f3f3]" to='/signup'>
-                    Sign Up
-                  </Link>
-                  <Link className="inline-flex items-center justify-center rounded-2xl border border-white/10 bg-[#111111] px-4 py-3 text-sm text-white transition hover:border-white/20 hover:bg-[#1a1a1a]" to='/login'>
-                    Sign In
-                  </Link>
-                </div>
+                <>
+                  <div onClick={toggleMenu} className="grid gap-3">
+                    <Link className="inline-flex items-center justify-center rounded-2xl bg-white px-4 py-3 text-sm font-semibold text-black transition hover:bg-[#f3f3f3]" to='/signup'>
+                      Sign Up
+                    </Link>
+                    <Link className="inline-flex items-center justify-center rounded-2xl border border-white/10 bg-[#111111] px-4 py-3 text-sm text-white transition hover:border-white/20 hover:bg-[#1a1a1a]" to='/login'>
+                      Sign In
+                    </Link>
+                  </div>
+                  <button aria-label="sign out" onClick={handleLogout} className="mt-3 w-full rounded-2xl bg-[#170606] px-4 py-3 text-sm font-semibold text-[#ff8f8f] transition hover:bg-[#220b0b] border border-[#650000]">
+                    Sign Out
+                  </button>
+                </>
               ) : (
                 <button aria-label="sign out" onClick={handleLogout} className="w-full rounded-2xl bg-[#111111] px-4 py-3 text-sm text-white transition hover:bg-[#1a1a1a] border border-white/10">
                   Sign Out

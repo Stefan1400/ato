@@ -57,7 +57,7 @@ describe("MenuDropdown", () => {
       expect(screen.getByText('Sign In')).toBeInTheDocument();
 
       expect(screen.queryByText('Change Password')).not.toBeInTheDocument();
-      expect(screen.queryByText('Sign Out')).not.toBeInTheDocument();
+      expect(screen.getByText('Sign Out')).toBeInTheDocument();
       expect(screen.queryByText('Delete Account')).not.toBeInTheDocument();
    });
 
@@ -83,6 +83,25 @@ describe("MenuDropdown", () => {
 
       expect(screen.queryByText('Sign Up')).not.toBeInTheDocument();
       expect(screen.queryByText('Sign In')).not.toBeInTheDocument();
+   });
+
+   it('calls logout mutation when a guest clicks Sign Out', async () => {
+      render(
+         <MemoryRouter>
+            <AuthContext.Provider value={{ user: { id: 1, account_type: 'guest', email: '' }, isLoading: false, setUser: vi.fn() }}>
+               <MenuDropdown
+                  toggleMenu={vi.fn()}
+                  menuOpen={true}
+                  toggleDeleteAccountPopup={vi.fn()}
+               />
+            </AuthContext.Provider>
+         </MemoryRouter>
+      );
+
+      const user = userEvent.setup();
+      await user.click(screen.getByRole('button', { name: /sign out/i }));
+
+      expect(mockMutate).toHaveBeenCalled();
    });
 
    it('keeps the logged-out Home link pointed at /', () => {

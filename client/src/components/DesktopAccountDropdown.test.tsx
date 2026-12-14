@@ -139,7 +139,7 @@ describe('DesktopAccountDropdown', () => {
       expect(screen.getByText('Sign In')).toBeInTheDocument();
 
       expect(screen.queryByText('Change Password')).not.toBeInTheDocument();
-      expect(screen.queryByText('Sign Out')).not.toBeInTheDocument();
+      expect(screen.getByText('Sign Out')).toBeInTheDocument();
       expect(screen.queryByText('Delete Account')).not.toBeInTheDocument();
    });
 
@@ -159,6 +159,26 @@ describe('DesktopAccountDropdown', () => {
       expect(
          screen.queryByRole('button', { name: /Toggle Desktop Account Dropdown/i })
       ).not.toBeInTheDocument();
+   });
+
+   it('calls logout mutation when a guest clicks Sign Out', async () => {
+      render(
+         <MemoryRouter>
+            <AuthContext.Provider value={{
+               user: { id: 1, email: 'guest123532342@gmail.com', account_type: 'guest' },
+               isLoading: false,
+               setUser: vi.fn()
+            }}>
+               <DesktopAccountDropdown toggleDeleteAccountPopup={vi.fn()} />
+            </AuthContext.Provider>
+         </MemoryRouter>
+      );
+
+      const user = userEvent.setup();
+      await user.click(screen.getByRole('button', { name: /Toggle Desktop Account Dropdown/i }));
+      await user.click(screen.getByRole('button', { name: /Sign Out/i }));
+
+      expect(mockMutate).toHaveBeenCalled();
    });
 
    it('renders loading screen when sign out is pending', async () => {

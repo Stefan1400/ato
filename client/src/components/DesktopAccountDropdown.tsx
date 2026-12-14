@@ -141,22 +141,32 @@ export default function DesktopAccountDropdown({ toggleDeleteAccountPopup }: Des
                   </button>
                 </>
               ) : (
-                <div className="grid gap-3">
-                  <Link
-                    to="/signup"
-                    onClick={closeDropdown}
-                    className="inline-flex items-center justify-center rounded-lg bg-white px-4 py-3 text-sm font-semibold text-black transition hover:bg-[#f3f3f3] cursor-pointer"
+                <>
+                  <div className="grid gap-3">
+                    <Link
+                      to="/signup"
+                      onClick={closeDropdown}
+                      className="inline-flex items-center justify-center rounded-lg bg-white px-4 py-3 text-sm font-semibold text-black transition hover:bg-[#f3f3f3] cursor-pointer"
+                    >
+                      Sign Up
+                    </Link>
+                    <Link
+                      to="/login"
+                      onClick={closeDropdown}
+                      className="inline-flex items-center justify-center rounded-lg border border-white/10 bg-[#111111] px-4 py-3 text-sm text-white transition hover:border-white/20 hover:bg-[#1a1a1a] cursor-pointer"
+                    >
+                      Sign In
+                    </Link>
+                  </div>
+                  <button
+                    type="button"
+                    aria-label="Sign Out"
+                    onClick={handleLogout}
+                    className="mt-3 w-full rounded-lg bg-[#170606] px-4 py-3 text-sm font-semibold text-[#ff8f8f] transition hover:bg-[#220b0b] border border-[#650000] cursor-pointer"
                   >
-                    Sign Up
-                  </Link>
-                  <Link
-                    to="/login"
-                    onClick={closeDropdown}
-                    className="inline-flex items-center justify-center rounded-lg border border-white/10 bg-[#111111] px-4 py-3 text-sm text-white transition hover:border-white/20 hover:bg-[#1a1a1a] cursor-pointer"
-                  >
-                    Sign In
-                  </Link>
-                </div>
+                    Sign Out
+                  </button>
+                </>
               )}
             </div>
           </div>
