@@ -25,7 +25,6 @@ const user = {
 
 const authResponse = {
 	user,
-	token: "token",
 };
 
 const registerRequest = {

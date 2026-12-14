@@ -12,7 +12,6 @@ const sendAuthResponse = (res, user, statusCode, message) => {
    return res.status(statusCode).json({
       message,
       user: userData,
-      token,
    });
 };
 

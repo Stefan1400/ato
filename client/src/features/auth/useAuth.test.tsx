@@ -99,7 +99,6 @@ describe("useLogin", () => {
          email: "user@gmail.com",
          account_type: "user",
       },
-      token: "kjhsidf872y1hkubkfsdubsdfsd",
    };
 
    const loginRequest = {
@@ -193,7 +192,6 @@ describe("useCreateGuest", () => {
          email: null,
          account_type: "guest",
       },
-      token: "guest-token",
    };
 
    beforeEach(() => {
@@ -227,7 +225,6 @@ describe("useConvertGuest", () => {
 
    const convertedUser = {
       user: convertRequest,
-      token: "converted-token",
    };
 
    beforeEach(() => {
