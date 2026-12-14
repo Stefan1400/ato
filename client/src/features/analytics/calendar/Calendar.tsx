@@ -15,7 +15,7 @@ export default function Calendar({ calendarDays, weekdayNames, selectedDate, onS
         ))}
       </div>
 
-      <div className="mt-2 grid grid-cols-7 gap-2">
+      <div className="mt-2 grid min-h-[304px] grid-cols-7 content-start gap-2">
         {calendarDays.map((date, index) => {
           const emptyCell = date === null;
 
